@@ -1,4 +1,4 @@
-
+﻿
 import os
 from dotenv import load_dotenv
 
@@ -29,7 +29,8 @@ app.add_middleware(
         "http://localhost:8080",
         "http://127.0.0.1:8080",
         "http://localhost:8081",
-        "http://127.0.0.1:8081"
+        "http://127.0.0.1:8081",
+        "https://trip-genie-ai-orcin.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -97,7 +98,7 @@ Starting City: {trip.starting_city}
 Start Date: {trip.start_date}
 End Date: {trip.end_date}
 Number of Travellers: {trip.travelers}
-Total Budget: ₹{trip.budget_inr}
+Total Budget: â‚¹{trip.budget_inr}
 Travel Style: {trip.travel_style}
 Interests: {trip.interests}
 
@@ -209,7 +210,7 @@ Recommend 6 suitable travel destinations for this user.
 USER PREFERENCES:
 
 Starting City: {request.starting_city}
-Total Budget in INR: ₹{request.budget_inr}
+Total Budget in INR: â‚¹{request.budget_inr}
 Number of Travellers: {request.travelers}
 Travel Style: {request.travel_style}
 Interests: {request.interests}
@@ -279,4 +280,7 @@ Keep the recommendations informative and easy to understand.
             status_code=500,
             detail=f"Recommendation generation failed: {error_message}"
         )
+
+
+
 
